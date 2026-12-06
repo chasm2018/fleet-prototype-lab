@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fleet gate — prototype</title>
+<style>body{font-family:system-ui,sans-serif;max-width:34rem;margin:2rem auto;padding:0 1rem;line-height:1.5}
+.state{opacity:.45}.now{opacity:1;font-weight:700}button{font-size:1rem;padding:.6rem 1rem}</style>
+</head><body>
+<h1>One command</h1>
+<p id="story">“Water the north beds” was submitted.</p>
+<ol id="steps">
+<li class="state now">Submitted</li><li class="state">Claimed</li>
+<li class="state">In progress</li><li class="state">Receipt received</li>
+<li class="state">Verified &amp; closed</li></ol>
+<button id="next">Advance one step</button>
+<script>
+const words=["submitted","claimed","in progress","receipt received","verified and closed"];
+let i=0;const steps=[...document.querySelectorAll('#steps li')];
+document.getElementById('next').onclick=()=>{if(i>=4)return;i++;
+steps.forEach((li,j)=>li.classList.toggle('now',j===i));
+document.getElementById('story').textContent="“Water the north beds” — "+words[i]+".";
+if(i===4)document.getElementById('next').disabled=true;};
+</script></body></html>
